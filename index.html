@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow Kanban Board</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="app-card">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-icon">↻</div>
+          <h1>TaskFlow</h1>
+        </div>
+
+        <div class="topbar-center">
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input type="text" id="searchInput" placeholder="Search" />
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+            <span class="toggle-circle"></span>
+            <span class="toggle-label">Light Mode</span>
+          </button>
+
+          <button id="openModalBtn" class="add-task-btn">
+            <span>＋</span>
+            Add Task
+          </button>
+        </div>
+      </header>
+
+      <section class="board" id="board">
+        <article class="column todo-column" data-status="todo">
+          <div class="column-header">
+            <h2>To Do</h2>
+            <span class="count-pill" id="count-todo">0 tasks</span>
+          </div>
+          <div class="task-list" id="todo" data-status="todo"></div>
+        </article>
+
+        <article class="column doing-column" data-status="doing">
+          <div class="column-header">
+            <h2>Doing</h2>
+            <span class="count-pill" id="count-doing">0 tasks</span>
+          </div>
+          <div class="task-list" id="doing" data-status="doing"></div>
+        </article>
+
+        <article class="column done-column" data-status="done">
+          <div class="column-header">
+            <h2>Done</h2>
+            <span class="count-pill" id="count-done">0 tasks</span>
+          </div>
+          <div class="task-list" id="done" data-status="done"></div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <!-- Floating add button -->
+  <button id="floatingAddBtn" class="floating-add-btn" aria-label="Add task">＋</button>
+
+  <!-- Modal -->
+  <div id="taskModal" class="modal hidden">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Create New Task</h3>
+        <button id="closeModalBtn" class="close-modal-btn">×</button>
+      </div>
+
+      <form id="createTaskForm" class="task-modal-form">
+        <input type="text" id="taskTitle" placeholder="Task title" required />
+        <textarea id="taskDescription" placeholder="Description (optional)"></textarea>
+        <input type="text" id="taskFileName" placeholder="File name (optional)" />
+        <button type="submit" class="submit-task-btn">Add to To Do</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
